@@ -62,3 +62,10 @@ CREATE TABLE IF NOT EXISTS kskdb.kiosk_inventory_processed_events (
 INSERT INTO kskdb.kiosk_inventory (item_sku, quantity)
 VALUES ('SANDWICH', 10)
 ON CONFLICT (item_sku) DO NOTHING;
+
+INSERT INTO kskdb.products (id, name)
+VALUES
+    (9101, 'Turkey Sandwich'),
+    (9102, 'Grilled Chicken Sandwich'),
+    (9103, 'Tomato Soup')
+ON CONFLICT (id) DO NOTHING;

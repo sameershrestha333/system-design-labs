@@ -219,6 +219,33 @@ Expect `DUPLICATE_SKIPPED` for the same event ID at a new offset. Check stock be
 docker compose exec postgres psql -U lab -d retail_kiosk_lab -c "SELECT item_sku, quantity FROM kskdb.kiosk_inventory WHERE item_sku = 'SANDWICH';"
 ```
 
+## Elasticsearch — Dining kiosk menu search
+
+Elasticsearch indexes product names so customers can find menu items by partial or misspelled names.
+
+1. **Start the services.** Docker Compose runs Elasticsearch on `127.0.0.1:9200` alongside the existing app services.
+
+   ```powershell
+   docker compose up -d postgres redis kafka elasticsearch
+   ```
+
+2. **Load the menu.** Once Elasticsearch responds on port 9200, run Spring Boot with the `menu-search` profile. At startup, Java reads three sample products from `kskdb.products` and loads them into the `menu-items` index using their product IDs as document IDs.
+
+   ```powershell
+   .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=menu-search"
+   ```
+
+   In IntelliJ, use `--spring.profiles.active=menu-search` in **Program arguments**. Look for `run: Indexed 3 products in menu-items.` in the startup log.
+
+3. **Search from your browser.** The Java API sends the search text to Elasticsearch and returns the matching product names as JSON.
+
+   | Try | Expected result |
+   | --- | --- |
+   | [`q=san`](http://localhost:8080/api/menu/search?q=san) | Turkey Sandwich and Grilled Chicken Sandwich via autocomplete |
+   | [`q=chickent`](http://localhost:8080/api/menu/search?q=chickent) | Grilled Chicken Sandwich via fuzzy matching |
+
+The service tries autocomplete first and falls back to fuzzy matching when there are no results. The logs show which search path found the items.
+
 ## Redis and PostgreSQL
 
 PostgreSQL stores the product records. Redis stores temporary copies keyed by product ID. On a cache miss, Spring Boot uses `JdbcTemplate` to query PostgreSQL and caches the result in Redis. The current PUT flow uses `@CachePut` to store the updated product in Redis after PostgreSQL updates the row. Each cache write gets a fresh TTL of 25–35 seconds. A missing product returns `404 Not Found`.
