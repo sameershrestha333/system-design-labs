@@ -69,3 +69,13 @@ VALUES
     (9102, 'Grilled Chicken Sandwich'),
     (9103, 'Tomato Soup')
 ON CONFLICT (id) DO NOTHING;
+
+-- URL shorter
+CREATE TABLE IF NOT EXISTS kskdb.short_urls (
+    short_code   VARCHAR(32) PRIMARY KEY,
+    original_url TEXT NOT NULL,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    expires_at   TIMESTAMPTZ
+);
+
+

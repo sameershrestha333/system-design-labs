@@ -20,6 +20,8 @@ Hands-on system design exercises built with Java 21 and Spring Boot. The labs us
 | Kafka Lab 1 — Kiosk sales with an outbox | Publish sale events to independent consumer groups and verify recovery after a Kafka outage. |
 | Kafka Lab 2 — Idempotent inventory consumer | Replay a sale event and verify that stock is deducted once. |
 
+| URL Shortener | Generate Base62 codes with a Redis counter and cache PostgreSQL mappings for HTTP redirects. |
+
 ### Existing PostgreSQL volume
 
 If this project already initialized PostgreSQL with the `products` database, stop the Spring Boot app and close sessions connected to that database. Start PostgreSQL with `docker compose up -d postgres`, then rename the database in place to keep its tables and data.
@@ -245,6 +247,25 @@ Elasticsearch indexes product names so customers can find menu items by partial 
    | [`q=chickent`](http://localhost:8080/api/menu/search?q=chickent) | Grilled Chicken Sandwich via fuzzy matching |
 
 The service tries autocomplete first and falls back to fuzzy matching when there are no results. The logs show which search path found the items.
+
+## URL Shortener — Redis counter and cache-aside
+
+A short link maps a Base62 code to an original URL. Redis allocates an ID on creation and caches the destination on reads. PostgreSQL stores the mapping in `kskdb.short_urls`.
+
+    Create: POST /urls → Redis INCR → Base62 → PostgreSQL → 201 Created
+    Open:   GET /{code} → Redis cache → PostgreSQL on a miss → 302 Found
+
+1. Run `docker compose up -d postgres redis kafka`. Start the Spring Boot app with its default profile. Startup creates the table from `schema.sql`.
+2. In Bruno, send `POST http://localhost:8080/urls` with this JSON body.
+
+   ```json
+   {"original_url": "https://example.com/"}
+   ```
+
+3. Copy `short_url` from the `201 Created` response. Send a GET to that URL in Bruno with **Automatically Follow Redirects** turned off. Expect `302 Found` and the original URL in the response's `Location` header.
+4. Send the same GET again within 30 seconds. The first request logs a cache miss and queries PostgreSQL. The second logs a cache hit. After the cache TTL expires, the next request reloads the mapping from PostgreSQL.
+
+Unknown codes return `404 Not Found`. To test expiry, include a future UTC `expires_at` when creating a link. The cache TTL is capped by the link's remaining lifetime. Opening a known expired link returns `410 Gone`.
 
 ## Redis and PostgreSQL
 
