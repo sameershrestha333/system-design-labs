@@ -20,7 +20,7 @@ Hands-on system design exercises built with Java 21 and Spring Boot. The labs us
 | Kafka Lab 1 — Kiosk sales with an outbox | Publish sale events to independent consumer groups and verify recovery after a Kafka outage. |
 | Kafka Lab 2 — Idempotent inventory consumer | Replay a sale event and verify that stock is deducted once. |
 
-| URL Shortener | Generate Base62 codes with a Redis counter and cache PostgreSQL mappings for HTTP redirects. |
+| URL Shortener Lab 1 | Generate Base62 codes with a Redis counter and cache PostgreSQL mappings for HTTP redirects. |
 
 ### Existing PostgreSQL volume
 
@@ -248,7 +248,7 @@ Elasticsearch indexes product names so customers can find menu items by partial 
 
 The service tries autocomplete first and falls back to fuzzy matching when there are no results. The logs show which search path found the items.
 
-## URL Shortener — Redis counter and cache-aside
+## URL Shortener Lab 1 — Redis counter and cache-aside
 
 A short link maps a Base62 code to an original URL. Redis allocates an ID on creation and caches the destination on reads. PostgreSQL stores the mapping in `kskdb.short_urls`.
 
