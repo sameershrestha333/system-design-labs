@@ -1,6 +1,6 @@
-package com.sameer.sdl.system_design_labs.service;
+package com.sameer.sdl.system_design_labs.redis.service;
 
-import com.sameer.sdl.system_design_labs.model.Product;
+import com.sameer.sdl.system_design_labs.redis.model.Product;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.cache.annotation.CacheEvict;

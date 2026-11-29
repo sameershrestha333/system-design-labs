@@ -1,4 +1,4 @@
-package com.sameer.sdl.system_design_labs.config;
+package com.sameer.sdl.system_design_labs.redis.config;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

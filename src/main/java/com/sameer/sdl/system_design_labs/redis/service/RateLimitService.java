@@ -1,4 +1,4 @@
-package com.sameer.sdl.system_design_labs.service;
+package com.sameer.sdl.system_design_labs.redis.service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

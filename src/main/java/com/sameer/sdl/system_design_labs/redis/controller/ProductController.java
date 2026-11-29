@@ -1,9 +1,9 @@
-package com.sameer.sdl.system_design_labs.controller;
+package com.sameer.sdl.system_design_labs.redis.controller;
 
-import com.sameer.sdl.system_design_labs.dto.UpdateProductRequest;
-import com.sameer.sdl.system_design_labs.model.Product;
-import com.sameer.sdl.system_design_labs.service.ProductService;
-import com.sameer.sdl.system_design_labs.service.RateLimitService;
+import com.sameer.sdl.system_design_labs.redis.dto.UpdateProductRequest;
+import com.sameer.sdl.system_design_labs.redis.model.Product;
+import com.sameer.sdl.system_design_labs.redis.service.ProductService;
+import com.sameer.sdl.system_design_labs.redis.service.RateLimitService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
