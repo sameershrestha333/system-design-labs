@@ -1,4 +1,4 @@
-package com.sameer.sdl.system_design_labs.service.elasticsearch;
+package com.sameer.sdl.system_design_labs.elasticsearch.service;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
