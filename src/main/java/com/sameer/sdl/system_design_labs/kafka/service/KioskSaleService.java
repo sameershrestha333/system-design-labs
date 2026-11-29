@@ -1,4 +1,4 @@
-package com.sameer.sdl.system_design_labs.service;
+package com.sameer.sdl.system_design_labs.kafka.service;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;

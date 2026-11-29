@@ -1,4 +1,6 @@
-package com.sameer.sdl.system_design_labs.kafka;
+package com.sameer.sdl.system_design_labs.kafka.publisher;
+
+import com.sameer.sdl.system_design_labs.kafka.config.SalesKafkaConfig;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

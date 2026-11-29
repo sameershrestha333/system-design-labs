@@ -1,11 +1,13 @@
-package com.sameer.sdl.system_design_labs.kafka;
+package com.sameer.sdl.system_design_labs.kafka.consumer;
+
+import com.sameer.sdl.system_design_labs.kafka.config.SalesKafkaConfig;
 
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
-import com.sameer.sdl.system_design_labs.service.KioskInventoryService;
+import com.sameer.sdl.system_design_labs.kafka.service.KioskInventoryService;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.ArrayList;

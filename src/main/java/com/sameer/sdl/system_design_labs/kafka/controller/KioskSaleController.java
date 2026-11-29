@@ -1,6 +1,6 @@
-package com.sameer.sdl.system_design_labs.controller;
+package com.sameer.sdl.system_design_labs.kafka.controller;
 
-import com.sameer.sdl.system_design_labs.service.KioskSaleService;
+import com.sameer.sdl.system_design_labs.kafka.service.KioskSaleService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

@@ -1,4 +1,4 @@
-package com.sameer.sdl.system_design_labs.kafka;
+package com.sameer.sdl.system_design_labs.kafka.config;
 
 import org.apache.kafka.clients.admin.NewTopic;
 import org.springframework.context.annotation.Bean;
